@@ -10,10 +10,9 @@ An unofficial port of a 2005 GameCube game to the **New Nintendo 3DS / New 2DS X
 natively, from the [decompilation by adonis-singh](https://github.com/adonis-singh/re4). PuebloCTR adds the 3DS side: a renderer on the PICA200 GPU (citro3d), sound through the DSP, movies through
 the hardware H.264 decoder, a second-screen HUD with a map, gyro aiming, and a settings screen.
 
-**Beta.** Playable; tested on the console through roughly the first third of the game, and a full playthrough is
-still in progress. Both
+**Beta.** Playable from start to finish: players have finished the whole game with it. Both
 the European and the US discs are checked from a clean install (PuebloPrep, first start, the movies, saving and
-loading); the Japanese discs are new in beta5 (checked through the village, saving and loading). Speed is about 25-30 frames per second, lower in the heaviest scenes.
+loading); the Japanese discs through the village, saving and loading. Speed is about 25-30 frames per second, lower in the heaviest scenes.
 
 **No game data is included**, and this is a non-commercial fan project. You need your own copy of the game: both
 GameCube discs, game ID **G4BP08** (Europe), **G4BE08** (USA) or **G4BJ08** (Japan, *biohazard 4*). PuebloPrep, a small program for your computer, makes
