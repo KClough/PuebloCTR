@@ -22,7 +22,8 @@ everything the port needs from images of your discs.
 ## Features
 
 - **Gyro aiming**: while you hold R to aim (or L to ready the knife), turning the console moves the aim too - fine adjustments without the
-  Circle Pad. On by default at 2x; the strength (1x to 4x) or off is chosen on the settings screen.
+  Circle Pad. On by default at 2x; on the settings screen it is turned off, or its strength set apart for left / right
+  and up / down (1x to 4x).
 - **The whole bottom screen is used** during play:
   - the health of both characters with live heartbeat lines, the ammo of the current weapon and the money;
   - a **navigable map** of the area: your position and direction, the current objective, typewriters and merchants,
@@ -30,11 +31,11 @@ everything the port needs from images of your discs.
     drag it with a finger to look around;
   - **the attache case** in place of the map, one tap away, while the game keeps running: tap a weapon to take it in
     hand, a herb or a spray to heal; **EDIT** to move, rotate, combine and discard items by touch, with a tray to put
-    things aside;
-  - **four weapons on the D-pad**: one weapon on each arrow, chosen by tapping its cell.
+    things aside; scopes and stocks attached to their weapons and taken off again;
+  - **four weapons on the D-pad**: one weapon on each arrow, chosen by tapping its cell (with the weapon's picture).
 - **A settings screen** on the bottom screen, before you play and during play (the gear button or START): cheats one by
-  one (infinite health, infinite ammo, one-hit kills, automatic button prompts, every weapon at the merchant,
-  +1,000,000 pesetas), the gyro, the Circle Pad's sensitivity and dead zone, your own button mapping, the picture's fit
+  one (infinite health for Leon and for Ashley apart, infinite ammo, one-hit kills, automatic button prompts, every
+  weapon at the merchant, +1,000,000 pesetas), the gyro (its left / right and up / down sensitivity apart), the Circle Pad's sensitivity and dead zone, your own button mapping, the picture's fit
   to the screen (with or without black bars), the HUD of the top screen on or off, the bottom screen's language and a
   frame counter.
 - **The original movies** play through the console's hardware H.264 decoder, with sound; the European and the Japanese
@@ -165,6 +166,7 @@ PuebloPrep also has a console version, `puebloprep-cli` (`puebloprep-cli --help`
    **merge** them (on macOS, copy the folder `pueblo` into the existing `3ds` folder instead, because Finder would
    replace the whole folder).
 3. Check that the SD card now has `/3ds/pueblo/data/disc0` and `/3ds/pueblo/data/disc1`.
+4. If you copied over the network with ftpd, restart the console before you play: otherwise the HOME Menu can crash.
 
 ## Step 5: install the game
 
@@ -203,11 +205,13 @@ Chinese text). To choose its language yourself, use SCREEN -> **Bottom screen la
 game's options (the gear button on the bottom screen, or START). It has three tabs - SCREEN, CONTROLS and CHEATS; tap a
 tab to open it and a row to change it:
 
-- **CHEATS**: infinite health, infinite ammo, one-hit kills, automatic button prompts (QTEs), every weapon at the
-  merchant (offered at each visit, at the game's prices); **+1,000,000 pesetas** is a button (GET), once per tap;
+- **CHEATS**, in three pages (tap the row with the arrows at the top to turn the page): **HEALTH** - infinite health
+  for Leon and for Ashley, each on its own; **COMBAT** - infinite ammo, one-hit kills, automatic button prompts (QTEs);
+  **MERCHANT & MONEY** - every weapon at the merchant (offered at each visit, at the game's prices) and
+  **+1,000,000 pesetas**, a button (GET), once per tap;
 - **CONTROLS**:
-  - **Gyro aim** (on at 2x by default): while you hold R to aim (or L to ready the knife), turning the console turns the aim too; the arrows set
-    how strongly, down to off;
+  - **Gyro aim** (on by default): while you hold R to aim (or L to ready the knife), turning the console turns the aim
+    too; **Gyro: left / right** and **Gyro: up / down** set how strongly, each on its own (1x to 4x, 2x by default);
   - **Circle Pad sensitivity** (1x by default): how far the Circle Pad has to be pushed. The game was made for the
     GameCube's long stick and wants about half of the pad's way before the character moves; if you have to push the
     pad almost to its edge, raise it (1.25x, 1.5x, 2x). Higher values also make aiming with the pad quicker;
@@ -250,8 +254,10 @@ card (`/3ds/pueblo/settings.bin`). The version of your build is in the top right
 - **the case button**: switches the map and **the attache case**. The game keeps running. Tap a weapon to take it in
   hand, a herb or a spray to heal (when Leon is free). **EDIT** (next to the life bars) arranges the case: tap an item
   to select it, drag it to move it (green - it fits, gold - it combines with the item under it, red - not there), drop
-  it onto another to combine them (ammo onto its weapon reloads it); the buttons at the bottom rotate the selected item
-  or discard it (after a Yes / No; never the weapon in your hands). While you edit, a tray replaces the life bars: drag
+  it onto another to combine them (ammo onto its weapon reloads it; a scope or a stock onto its weapon attaches it -
+  ATTACHED shows for a moment, and the part gets a gold mark in its corner); the buttons at the bottom rotate the
+  selected item or discard it (after a Yes / No; never the weapon in your hands), and for a part on its weapon
+  **DETACH** takes it off. While you edit, a tray replaces the life bars: drag
   items up onto it to put them aside, down again to put them back - it is the spare space of the game's own case. The
   first time a version starts, it draws the items' pictures once (a progress bar on the bottom screen). Y still opens
   the game's own case;
@@ -276,7 +282,9 @@ SD card right after the game saves.
    is enough (or replace `PuebloCTR.3dsx`).
 3. The release notes say when the files from PuebloPrep must be made again; otherwise keep them. The start check says
    so too ("The texture pack does not fit this version"). For a new list of textures read ahead (`textures.pre`) alone,
-   run PuebloPrep with **Textures: List only** on your output folder and copy that one file to `/3ds/pueblo/`.
+   run PuebloPrep with **Textures: List only** on your output folder and copy that one file to `/3ds/pueblo/` - or
+   download the ready one for your discs from the release (`textures-pre-PAL.zip` / `-USA` / `-JPN`, unzipped into the
+   root of the SD card; it lists texture keys only, nothing from the game).
 
 ## Troubleshooting
 
@@ -293,6 +301,7 @@ SD card right after the game saves.
 | Disc 2 not found | You can play until the game asks for disc 2; add disc 2 with PuebloPrep. |
 | Movies not found / Some movies are missing | Run PuebloPrep again with Movies ticked and a working ffmpeg (step 2). |
 | Texture pack not found / does not fit this version | Run PuebloPrep again with Texture pack ticked, and copy the new `textures.pak`. |
+| FILE ERROR: a game file is damaged / missing (during play) | That file on the SD card can't be read: copy the `data` folder from PuebloPrep's output again (or run PuebloPrep again). If it keeps happening with the same file, check the disc image (Dolphin: Properties -> Verify) and the SD card (H2testw on Windows, F3 on macOS / Linux). |
 
 **In PuebloPrep:**
 
@@ -310,18 +319,18 @@ SD card right after the game saves.
 
 This is a beta. Known so far:
 
-- **Speed**: about 25-30 frames per second, down to about 20 in the heaviest scenes (heavy rain, big fights).
-- **Glows of lamps and fires can show through walls.** The game hides a glow by reading the depth of the finished
-  picture around the light; the 3DS renderer does not hand that back yet. To be fixed in a later beta.
+- **Speed**: about 25-30 frames per second, down to about 20 in the heaviest scenes (heavy rain, big fights, the lava
+  room in the castle).
 - **Effects that read the picture back are missing**: some blur, depth of field and heat haze, part of the shadows.
   Bump mapping on some clothes is missing.
+- **A few small simplifications for speed**, hard to see on the small screen: Ashley's clothes follow her without
+  fluttering, some rooms have fewer raindrops (as in the PS2 release), and effects use slightly softer textures.
 - **Loading between areas** shows a still picture for up to about 2 seconds.
-- **The HOME Menu** could crash when opened during play. The cause is found and fixed in beta5, and I hope it is gone
-  completely; please report it if it still happens. If you copy files to the SD card over the network (ftpd), restart the
-  console before you play: otherwise the HOME Menu can still crash. Save before you open it.
-- **Not yet checked on the console**: the rest of the game after roughly its first third (the playthrough is in progress -
-  problems there are possible; please report them) and the extra modes. The movies' subtitles were checked in German; French, Spanish and
-  Italian work the same way but were not watched.
+- **Updating with PuebloPrep without the disc images** (Textures: List only on the old output folder) refuses empty
+  disc fields for some players. If that happens, download the ready `textures.pre` for your discs from the release
+  instead.
+- **Windows Defender** may flag the Windows PuebloPrep download as `Trojan:Win32/Wacatac.B!ml`. That is a false alarm
+  about an unsigned program; the release lists the checksums of its files (`SHA256SUMS.txt`).
 - **Saves**: all editions use the same memory card file (`/3ds/pueblo/saves/memcard.bin`), for the CIA and the
   `.3dsx` alike. Copy it somewhere safe before you update.
 
