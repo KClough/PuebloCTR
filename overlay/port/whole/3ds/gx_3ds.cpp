@@ -262,6 +262,7 @@ gxCmdQueue_s* gQueue = &__C3D_Context;  // the current picture's: GX commands go
 volatile u32 gCur, gRun;                // the current picture's queue; the one libctru runs (the picture before's, or it)
 volatile u32 gPresentAt[2];             // a queue's entries done with which its picture is shown (0: nothing to show)
 volatile u32 gShown;                    // pictures shown by queueDone()
+u32 gShownVblank;                       // (stage193) the top screen's VBlank count at the last swap (0: none yet)
 u32* gCmdBufs[2];                       // citro3d's command buffer and a second one, kCmdBufBytes each
 u32 gCmdWords;
 u8* gStageBufs[2];
@@ -1899,6 +1900,11 @@ void pump()
 // not in the pipeline). The pipeline: the picture whose transfer to the screen is done is shown; the GX thread, if it
 // sleeps on the game, is woken to make the next queue run.
 void (*gC3dQueueDone)(gxCmdQueue_s*);
+}  // namespace
+// (stage193) pictures by the VBlanks they stayed on the top screen: 0 / 1 / 2 / 3 / 4+ (system_3ds.cpp reads them)
+extern "C" volatile u32 re4_3ds_present_hold[5];
+volatile u32 re4_3ds_present_hold[5];
+namespace {
 void queueDone(gxCmdQueue_s* q)
 {
     const u32 i = q == &gQueue1;
@@ -1910,6 +1916,16 @@ void queueDone(gxCmdQueue_s* q)
         gfxScreenSwapBuffers(GFX_TOP, false);
         gPresentAt[i] = 0;
         gShown = gShown + 1;
+        // (stage193, plan 27 A0) VBlanks between this swap and the one before: how long that picture stayed on the
+        // screen (GSP takes a swap at the next VBlank; 0: overwritten before one). citro3d counts every VBlank0.
+#ifndef RE4_3DS_RELEASE  // (the development build only: the release has no log)
+        const u32 vb = C3D_FrameCounter(0);
+        if (gShownVblank) {
+            const u32 held = vb - gShownVblank;
+            re4_3ds_present_hold[held < 4 ? held : 4]++;
+        }
+        gShownVblank = vb ? vb : 1;
+#endif
     }
     if (gPipe && gRun != gCur && re4_3ds_gx_wake_fn) {
         re4_3ds_gx_wake_fn();

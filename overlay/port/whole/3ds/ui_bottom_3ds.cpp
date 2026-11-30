@@ -24,6 +24,7 @@ extern "C" {
 // runtime/cheats.cpp hudSample (the game's thread, each frame)
 extern volatile int re4_hud_life, re4_hud_life_max, re4_hud_ashley, re4_hud_ashley_max, re4_hud_ammo, re4_hud_reserve,
     re4_hud_peseta, re4_hud_lang;
+extern volatile int re4_hud_pl_type;  // (stage196) 1: Ashley's turn - her name on the player's row, no weapons
 int re4_3ds_minimap_draw(unsigned short* fb, int x, int y, int w, int h);
 int re4_3ds_minimap_shot_due(void);  // (the stand: RE4_3DS_MAP_SHOT)
 }
@@ -447,7 +448,7 @@ static void invDraw(u16* fb)
     const int lg = lang();
     if (re4_hud_life >= 0) {  // the band: LEON, his bar; Ashley's under it when she is there
         const bool two = re4_hud_ashley >= 0;  // (the user: both named, both green)
-        pieceText(fb, kUiStr[lg][UI_LEON], 12, two ? 11 : 17, 0, kBone, true);
+        pieceText(fb, kUiStr[lg][re4_hud_pl_type == 1 ? UI_ASHLEY : UI_LEON], 12, two ? 11 : 17, 0, kBone, true);
         invLife(fb, two ? 5 : 9, re4_hud_life, re4_hud_life_max, rgb(70, 170, 70));
         if (two) {
             pieceText(fb, kUiStr[lg][UI_ASHLEY], 12, 23, 0, kBone, true);
@@ -1063,7 +1064,8 @@ extern "C" int re4_ui_game(unsigned short* fb, int pressed)
     if (life >= 0) {
         // the lives: the label, the heartbeat (after the longer label), the number
         const int ashley = re4_hud_ashley;
-        int labelEnd = UI_LABEL_X + kUiPiece[kUiStr[lg][UI_LEON]].adv;
+        const int me = re4_hud_pl_type == 1 ? UI_ASHLEY : UI_LEON;  // (stage196: the player's own name)
+        int labelEnd = UI_LABEL_X + kUiPiece[kUiStr[lg][me]].adv;
         if (ashley >= 0) {
             const int e = UI_LABEL_X + kUiPiece[kUiStr[lg][UI_ASHLEY]].adv;
             labelEnd = e > labelEnd ? e : labelEnd;
@@ -1071,7 +1073,7 @@ extern "C" int re4_ui_game(unsigned short* fb, int pressed)
         const int px = labelEnd + 8 > UI_PULSE_X ? labelEnd + 8 : UI_PULSE_X;
         const int skip = px - UI_PULSE_X;
         char t[24];
-        pieceText(fb, kUiStr[lg][UI_LEON], UI_LABEL_X, UI_LEON_BASE, 0, kBone, true);
+        pieceText(fb, kUiStr[lg][me], UI_LABEL_X, UI_LEON_BASE, 0, kBone, true);
         heartbeat(fb, UI_PULSE_LEON, px, UI_PULSE_LEON_Y, skip, life, re4_hud_life_max);
         snprintf(t, sizeof(t), "%d", life);
         number(fb, UI_DS_SMALL, t, UI_NUM_R, UI_LEON_BASE, 2, kDim, false);
@@ -1120,7 +1122,8 @@ extern "C" int re4_ui_game(unsigned short* fb, int pressed)
         static const int kCellSlot[4] = {0, 2, 3, 1};
         static const int kTri[4] = {UI_SHAPE_TRI_U, UI_SHAPE_TRI_L, UI_SHAPE_TRI_R, UI_SHAPE_TRI_D};
         for (int c = 0; c < 4; c++) {
-            const int x0 = UI_WEP_X + c * (UI_WEP_W + UI_WEP_GAP), id = re4_wep_slot[kCellSlot[c]];
+            const int x0 = UI_WEP_X + c * (UI_WEP_W + UI_WEP_GAP);
+            const int id = re4_hud_pl_type == 1 ? 0 : re4_wep_slot[kCellSlot[c]];  // (stage196: Ashley has no weapons)
             bool owned = false;
             for (int i = 0; i < re4_wep_owned_n && i < 24 && !owned; i++) {
                 owned = re4_wep_owned[i] == id;

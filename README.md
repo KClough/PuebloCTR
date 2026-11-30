@@ -62,6 +62,7 @@ everything the port needs from images of your discs.
 - [Updating](#updating)
 - [Troubleshooting](#troubleshooting)
 - [Known issues](#known-issues) · [Bugs](#bugs) · [Building](#building-for-developers)
+- [Frequently asked questions](FAQ.md): Old 3DS, stereoscopic 3D, Separate Ways, the frame rate, ideas
 
 ## What you need
 
@@ -318,8 +319,7 @@ SD card right after the game saves.
 
 This is a beta. Known so far:
 
-- **Speed**: about 25-30 frames per second, down to about 20 in the heaviest scenes (heavy rain, big fights, the lava
-  room in the castle).
+- **Speed**: about 25-30 frames per second, down to about 20 in the heaviest scenes (heavy rain, big fights).
 - **Effects that read the picture back are missing**: some blur, depth of field and heat haze, part of the shadows.
   Bump mapping on some clothes is missing.
 - **A few small simplifications for speed**, hard to see on the small screen: Ashley's clothes follow her without

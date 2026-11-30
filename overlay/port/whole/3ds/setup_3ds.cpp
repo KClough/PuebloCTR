@@ -392,6 +392,10 @@ extern "C" void re4_3ds_wep_pick(int slot)
     if (!gOn || slot < 0 || slot > 3) {
         return;
     }
+    if (!re4_wep_owned_ok) {  // (stage199) Ashley's turn / the shooting gallery: no Leon's case - an empty list's
+        re4_log("3ds: the D-pad weapons: arrow %d - not now (not Leon's own case)", slot);  // "None" cleared the arrow
+        return;
+    }
     gPickN = re4_wep_owned_n < 24 ? re4_wep_owned_n : 24;
     for (int i = 0; i < gPickN; i++) {
         gPickIds[i] = re4_wep_owned[i];
