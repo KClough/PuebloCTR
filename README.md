@@ -1,7 +1,7 @@
 # PuebloCTR
 
 <p align="center">
-  <a href="https://www.youtube.com/watch?v=a4gt5h4pcDw"><img src="https://i.ytimg.com/vi/a4gt5h4pcDw/maxresdefault.jpg" alt="PuebloCTR beta - the demonstration video" width="560"></a><br>
+  <a href="https://www.youtube.com/watch?v=a4gt5h4pcDw"><img src="https://i.ytimg.com/vi/a4gt5h4pcDw/maxresdefault.jpg" alt="PuebloCTR - the demonstration video" width="560"></a><br>
   <a href="https://www.youtube.com/watch?v=a4gt5h4pcDw">▶ Watch the demonstration on YouTube</a>
 </p>
 
@@ -10,7 +10,7 @@ An unofficial port of a 2005 GameCube game to the **New Nintendo 3DS / New 2DS X
 natively, from the [decompilation by adonis-singh](https://github.com/adonis-singh/re4). PuebloCTR adds the 3DS side: a renderer on the PICA200 GPU (citro3d), sound through the DSP, movies through
 the hardware H.264 decoder, a second-screen HUD with a map, gyro aiming, and a settings screen.
 
-**Beta.** Playable from start to finish: players have finished the whole game with it. Both
+Playable from start to finish: I have finished the whole game on a New 3DS, and so have players. Both
 the European and the US discs are checked from a clean install (PuebloPrep, first start, the movies, saving and
 loading); the Japanese discs through the village, saving and loading. Speed is about 25-30 frames per second, lower in the heaviest scenes.
 
@@ -317,7 +317,7 @@ SD card right after the game saves.
 
 ## Known issues
 
-This is a beta. Known so far:
+Known so far:
 
 - **Speed**: about 25-30 frames per second, down to about 20 in the heaviest scenes (heavy rain, big fights).
 - **Effects that read the picture back are missing**: some blur, depth of field and heat haze, part of the shadows.
