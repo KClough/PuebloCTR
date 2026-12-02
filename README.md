@@ -18,6 +18,22 @@ loading); the Japanese discs through the village, saving and loading. Speed is a
 GameCube discs, game ID **G4BP08** (Europe), **G4BE08** (USA) or **G4BJ08** (Japan, *biohazard 4*). PuebloPrep, a small program for your computer, makes
 everything the port needs from images of your discs.
 
+## Contents
+
+- [Features](#features)
+- [What you need](#what-you-need)
+- [Step 1: images of your discs](#step-1-images-of-your-discs)
+- [Step 2: ffmpeg (for the movies)](#step-2-ffmpeg-for-the-movies)
+- [Step 3: PuebloPrep](#step-3-puebloprep)
+- [Step 4: copy to the SD card](#step-4-copy-to-the-sd-card)
+- [Step 5: install the game](#step-5-install-the-game)
+- [Playing](#playing)
+- [Saves](#saves)
+- [Updating](#updating)
+- [Troubleshooting](#troubleshooting)
+- [Known issues](#known-issues) · [Bugs](#bugs) · [Building](#building-for-developers)
+- [Frequently asked questions](FAQ.md): Old 3DS, stereoscopic 3D, Separate Ways, the frame rate, ideas
+
 ## Features
 
 - **Gyro aiming**: while you hold R to aim (or L to ready the knife), turning the console moves the aim too - fine adjustments without the
@@ -47,22 +63,6 @@ everything the port needs from images of your discs.
 - **Your saves**: bring GameCube saves from Dolphin or a memory card (`.gci` / `.gcs`) with PuebloPrep.
 - **Easy setup**: PuebloPrep (Windows, macOS, Linux) makes everything from your own disc images - ISO, GCM or Dolphin's
   RVZ - in one go; install as a CIA (HOME Menu icon and banner) or a `.3dsx`.
-
-## Contents
-
-- [Features](#features)
-- [What you need](#what-you-need)
-- [Step 1: images of your discs](#step-1-images-of-your-discs)
-- [Step 2: ffmpeg (for the movies)](#step-2-ffmpeg-for-the-movies)
-- [Step 3: PuebloPrep](#step-3-puebloprep)
-- [Step 4: copy to the SD card](#step-4-copy-to-the-sd-card)
-- [Step 5: install the game](#step-5-install-the-game)
-- [Playing](#playing)
-- [Saves](#saves)
-- [Updating](#updating)
-- [Troubleshooting](#troubleshooting)
-- [Known issues](#known-issues) · [Bugs](#bugs) · [Building](#building-for-developers)
-- [Frequently asked questions](FAQ.md): Old 3DS, stereoscopic 3D, Separate Ways, the frame rate, ideas
 
 ## What you need
 
